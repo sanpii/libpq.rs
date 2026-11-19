@@ -9,6 +9,19 @@ pub fn is_thread_safe() -> bool {
     unsafe { pq_sys::PQisthreadsafe() != 0 }
 }
 
+pub type PgThreadLock = unsafe extern "C" fn(i32);
+
+/**
+ * Register a new locking callback.
+ *
+ * See
+ * [Behavior in Threaded Programs](https://www.postgresql.org/docs/current/libpq-threading.html).
+ */
+#[must_use]
+pub fn register_thread_lock(new_handler: Option<PgThreadLock>) -> Option<PgThreadLock> {
+    unsafe { pq_sys::PQregisterThreadLock(new_handler) }
+}
+
 #[cfg(test)]
 mod test {
     #[test]
