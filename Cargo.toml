@@ -44,6 +44,7 @@ v15 = ["v14"]
 v16 = ["v15"]
 v17 = ["v16"]
 v18 = ["v17"]
+v19 = ["v18"]
 
 [[example]]
 name = "testlibpq"

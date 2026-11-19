@@ -27,7 +27,7 @@ lint:clippy:
     <<: *pg
     variables:
         MODE: debug
-        PG: "18"
+        PG: "19"
     stage: lint
     script:
         - rustup component add clippy
@@ -44,7 +44,7 @@ test:
     parallel:
         matrix:
             - MODE: ['debug', 'release']
-              PG: ['9.5', '9.6', '10', '11', '12', '13', '14', '15', '16', '17', '18']
+              PG: ['9.5', '9.6', '10', '11', '12', '13', '14', '15', '16', '17', '18', '19']
     script: |
         feature=''
 
@@ -63,7 +63,7 @@ test:
 valgrind:
     <<: *pg
     variables:
-        PG: "18"
+        PG: "19"
     script:
         - cargo test --no-run --features "v$PG"
         - valgrind --leak-check=full --error-exitcode=1 $(find target/debug/deps -executable -type f -name 'libpq-*')
@@ -71,7 +71,7 @@ valgrind:
 mimalloc:
     <<: *pg
     variables:
-        PG: "18"
+        PG: "19"
     script: |
         cargo add mimalloc
         sed -i '3 s/^/#[global_allocator] static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;\n/' src/lib.rs
