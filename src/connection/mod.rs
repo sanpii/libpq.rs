@@ -303,7 +303,6 @@ mod test {
     #[test]
     fn thread() -> crate::errors::Result {
         let conn = crate::test::new_conn()?;
-        assert!(crate::Connection::is_thread_safe());
 
         let thread = std::thread::spawn(move || {
             assert_eq!(conn.exec("SELECT 1").status(), crate::Status::TuplesOk)

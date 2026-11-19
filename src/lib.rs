@@ -18,6 +18,7 @@ pub mod print;
 pub mod result;
 pub mod ssl;
 pub mod state;
+pub mod threading;
 pub mod transaction;
 pub mod types;
 

@@ -9,7 +9,8 @@ impl Connection {
      * [PQisthreadsafe](https://www.postgresql.org/docs/current/libpq-threading.html#LIBPQ-PQISTHREADSAFE).
      */
     #[must_use]
+    #[deprecated(since = "6.1.0", note = "Uses libpq::threading::is_thread_safe instead")]
     pub fn is_thread_safe() -> bool {
-        unsafe { pq_sys::PQisthreadsafe() != 0 }
+        crate::threading::is_thread_safe()
     }
 }
