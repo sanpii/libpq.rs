@@ -22,6 +22,18 @@ pub fn register_thread_lock(new_handler: Option<PgThreadLock>) -> Option<PgThrea
     unsafe { pq_sys::PQregisterThreadLock(new_handler) }
 }
 
+/**
+ * Retrieve the current locking callback.
+ *
+ * See
+ * [Behavior in Threaded Programs](https://www.postgresql.org/docs/current/libpq-threading.html).
+ */
+#[cfg(feature = "v19")]
+#[must_use]
+pub fn thread_lock() -> Option<PgThreadLock> {
+    unsafe { pq_sys::PQgetThreadLock() }
+}
+
 #[cfg(test)]
 mod test {
     #[test]
