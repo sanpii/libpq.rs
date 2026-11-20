@@ -101,48 +101,48 @@ impl PqBytes {
 }
 
 /**
-* PqString is used as smart pointer to `std::os::raw::c_char` pointer that was allocated by libpq.
-*
-* It frees the memory using libpq.PQfreemem when it is dropped.
-*
-* This struct is not cloneable since it has a raw pointer.
-* If you need to clone it, you must convert to a owned one by calling
-* [`to_owned()`](std::ffi::CStr::to_owned) or use [`std::rc::Rc`].
-* # Examples
-*
-* ```
-* # // Since there isn't a public method to create PqString, let's
-* # // create a CString and transmute it to PqString.
-* # let cstring = std::ffi::CString::new("Something returned by postgres").unwrap();
-* # let s = unsafe {std::mem::transmute::<_, libpq::connection::PqString>(cstring.as_ptr())};
-* // let s = /* ... "Something returned by postgres" ... */
-*
-* // PqString implements Deref<Target = CStr>, so it is coerced
-* // to &CStr and it has all the same methods ...
-* assert_eq!(s.to_bytes(), b"Something returned by postgres");
-* assert_eq!(s.to_string_lossy(), "Something returned by postgres");
-* // ... and traits like ToOwned
-* assert_eq!(s.to_owned(), std::ffi::CString::new("Something returned by postgres").unwrap());
-*
-* // We can use to_str() to safe convert it a rust &str slice ...
-* assert_eq!(s.to_str().ok(), Some("Something returned by postgres"));
-* // .. and use to_string() on it to create a owned Rust String.
-* assert_eq!(s.to_str().unwrap().to_string(), String::from("Something returned by postgres"));
-*
-* // Since PqString implements AsRef<[u8]>, is can be used in any method that requires &[u8] ...
-* fn work_on_bytes<T: AsRef<[u8]>>(input: &T) {
-*    assert_eq!(input.as_ref(), b"Something returned by postgres");
-* }
-* work_on_bytes(&s);
-* // .. including String::from_utf8_lossy
-* assert_eq!(String::from_utf8_lossy(s.as_ref()), "Something returned by postgres");
-*
-* # // We don't want to libpq to free the memory that does not belong to it, so we must use ManuallyDrop.
-* # std::mem::ManuallyDrop::new(s);
-* ```
-*
-* See [`std::ffi::CStr`].
-*/
+ * PqString is used as smart pointer to `std::os::raw::c_char` pointer that was allocated by libpq.
+ *
+ * It frees the memory using libpq.PQfreemem when it is dropped.
+ *
+ * This struct is not cloneable since it has a raw pointer.
+ * If you need to clone it, you must convert to a owned one by calling
+ * [`to_owned()`](std::ffi::CStr::to_owned) or use [`std::rc::Rc`].
+ * # Examples
+ *
+ * ```
+ * # // Since there isn't a public method to create PqString, let's
+ * # // create a CString and transmute it to PqString.
+ * # let cstring = std::ffi::CString::new("Something returned by postgres").unwrap();
+ * # let s = unsafe {std::mem::transmute::<_, libpq::connection::PqString>(cstring.as_ptr())};
+ * // let s = /* ... "Something returned by postgres" ... */
+ *
+ * // PqString implements Deref<Target = CStr>, so it is coerced
+ * // to &CStr and it has all the same methods ...
+ * assert_eq!(s.to_bytes(), b"Something returned by postgres");
+ * assert_eq!(s.to_string_lossy(), "Something returned by postgres");
+ * // ... and traits like ToOwned
+ * assert_eq!(s.to_owned(), std::ffi::CString::new("Something returned by postgres").unwrap());
+ *
+ * // We can use to_str() to safe convert it a rust &str slice ...
+ * assert_eq!(s.to_str().ok(), Some("Something returned by postgres"));
+ * // .. and use to_string() on it to create a owned Rust String.
+ * assert_eq!(s.to_str().unwrap().to_string(), String::from("Something returned by postgres"));
+ *
+ * // Since PqString implements AsRef<[u8]>, is can be used in any method that requires &[u8] ...
+ * fn work_on_bytes<T: AsRef<[u8]>>(input: &T) {
+ *    assert_eq!(input.as_ref(), b"Something returned by postgres");
+ * }
+ * work_on_bytes(&s);
+ * // .. including String::from_utf8_lossy
+ * assert_eq!(String::from_utf8_lossy(s.as_ref()), "Something returned by postgres");
+ *
+ * # // We don't want to libpq to free the memory that does not belong to it, so we must use ManuallyDrop.
+ * # std::mem::ManuallyDrop::new(s);
+ * ```
+ *
+ * See [`std::ffi::CStr`].
+ */
 #[derive(Debug)]
 pub struct PqString {
     ptr: *const raw::c_char,
